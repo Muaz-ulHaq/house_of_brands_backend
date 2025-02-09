@@ -15,4 +15,9 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: https://accounts.google.com
+  flyway:
+    url: ${spring.datasource.url}
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    default-schema: hob
 

@@ -9,7 +9,13 @@ import java.util.List;
 @Service
 public class ProductService {
 
+    private final ProductRepo productRepo;
+
+    public ProductService(ProductRepo productRepo) {
+        this.productRepo = productRepo;
+    }
+
     public List<Product> getProduct(PageInfo pageInfo) {
-        return null;
+        return productRepo.getProduct(pageInfo);
     }
 }
