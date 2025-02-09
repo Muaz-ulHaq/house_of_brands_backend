@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: House of Brands Backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: 123
+    driver-class-name: org.postgresql.Driver
+    dbcp2:
+      default-schema: hob
+    hikari:
+      schema: hob
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://accounts.google.com
+

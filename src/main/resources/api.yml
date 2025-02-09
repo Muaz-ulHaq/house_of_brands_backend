@@ -1,0 +1,56 @@
+---
+swagger: "2.0"
+info:
+  version: "0.0.1"
+  title: "House of Brands"
+consumes:
+  - "application/json"
+produces:
+  - "application/json"
+schemes:
+  - "https"
+  - "http"
+paths:
+  /product:
+    get:
+      tags:
+        - Product
+      operationId: getProduct
+      parameters:
+        - in: body
+          name: pageInfo
+          required: true
+          schema:
+            $ref: "#/definitions/PageInfo"
+      responses:
+        200:
+          description: success
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Product'
+definitions:
+
+  PageInfo:
+    type: object
+    properties:
+      pageNumber:
+        type: integer
+        default: 1
+      pageSize:
+        type: integer
+        default: 10
+
+  Product:
+    type: object
+    properties:
+      productId:
+        type: integer
+      productName:
+        type: string
+      sellingPrice:
+        type: integer
+      brandName:
+        type: string
+      isAvailable:
+        type: boolean
